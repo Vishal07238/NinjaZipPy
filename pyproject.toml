@@ -1,0 +1,123 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ninjazippy"
+version = "0.1.0"
+description = "Fast and simple 7z archive management - A minimal Python port of bit7z"
+readme = "README.md"
+authors = [{name = "Vishal Arkalwar", email = "vishalarkalwar2@gmail.com"}]
+maintainers = [{name = "Vishal Arkalwar", email = "vishalarkalwar2@gmail.com"}]
+license = {text = "MIT"}
+requires-python = ">=3.10"
+keywords = ["7z", "archive", "compression", "bit7z", "cli"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: End Users/Desktop",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: System :: Archiving :: Compression",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Topic :: Utilities",
+    "Environment :: Console",
+]
+dependencies = [
+    "py7zr>=0.20.0",
+    "rich>=10.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+    "pytest-cov>=4.0.0",
+    "black>=22.0.0",
+    "isort>=5.0.0",
+    "flake8>=5.0.0",
+    "mypy>=1.0.0",
+]
+test = [
+    "pytest>=7.0.0",
+    "pytest-cov>=4.0.0",
+    "pytest-mock>=3.0.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/yourusername/ninjazippy"
+Repository = "https://github.com/yourusername/ninjazippy.git"
+Documentation = "https://github.com/yourusername/ninjazippy#readme"
+"Bug Reports" = "https://github.com/yourusername/ninjazippy/issues"
+"Source Code" = "https://github.com/yourusername/ninjazippy"
+
+[project.scripts]
+ninjazippy = "ninjazippy.cli:main"
+
+# Setuptools-specific configuration
+[tool.setuptools]
+packages = ["ninjazippy"]
+
+[tool.setuptools.package-data]
+ninjazippy = ["py.typed"]
+
+# Development tool configurations
+[tool.black]
+line-length = 88
+target-version = ['py310']
+include = '\\.pyi?$'
+extend-exclude = '''
+# A regex preceded by ^/ will apply only to files and directories
+# in the root of the project.
+^/setup.py
+'''
+
+[tool.isort]
+profile = "black"
+multi_line_output = 3
+include_trailing_comma = true
+force_grid_wrap = 0
+use_parentheses = true
+ensure_newline_before_comments = true
+line_length = 88
+
+[tool.mypy]
+python_version = "3.10"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+
+[tool.pytest.ini_options]
+minversion = "7.0"
+addopts = "-ra -q --strict-markers --strict-config"
+testpaths = [
+    "tests",
+]
+markers = [
+    "slow: marks tests as slow (deselect with '-m \"not slow\"')",
+    "integration: marks tests as integration tests",
+]
+
+[tool.coverage.run]
+source = ["ninjazippy"]
+omit = [
+    "*/tests/*",
+    "*/test_*.py",
+]
+
+[tool.coverage.report]
+exclude_lines = [
+    "pragma: no cover",
+    "def __repr__",
+    "if self.debug:",
+    "if settings.DEBUG",
+    "raise AssertionError",
+    "raise NotImplementedError",
+    "if 0:",
+    "if __name__ == .__main__.:",
+    "class .*\\bProtocol\\):",
+    "@(abc\\.)?abstractmethod",
+]

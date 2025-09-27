@@ -1,0 +1,6 @@
+- [ ] Add --verbose to common arguments
+- [ ] Change --force to --overwrite in pack and unpack subcommands
+- [ ] Rename 'test' subcommand to 'verify'
+- [ ] Update cmd_test to cmd_verify
+- [ ] Update epilog examples to use 'verify' instead of 'test'
+- [ ] Update function calls to use args.overwrite instead of args.force
